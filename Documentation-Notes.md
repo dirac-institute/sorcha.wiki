@@ -36,6 +36,8 @@ currently works on LSST operation simulation observing databases from 1.5 -1.7.1
 
 Orbit input file - Can you have extra columns with additional information, but you must have the columns required by ObjectsinField. 
 
+_cache - is a directory with intermediate data products are generated while ObjectsinField is running. By default this directory is not deleted because it allows you to rerun without having to recalculate all parts of the processes. If you do not want to keep these files, we recommend the user delete this directory if the user does not need it. 
+
 Important Acknowledgments:
 
 If you use the MPC obscode file, please make sure to include an acknowledgement to the MPC in any resulting scientific work. See https://minorplanetcenter.net/data
