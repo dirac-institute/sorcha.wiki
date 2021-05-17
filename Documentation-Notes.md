@@ -45,3 +45,26 @@ If you use the MPC obscode file, please make sure to include an acknowledgement 
 Objects in Field is using SPICE kernels to calculate the ephemeris. Please make sure to include an acknowledgement in any resulting scientific work. See https://naif.jpl.nasa.gov/naif/credit.html
 
 Objects in Field using the OpenOrb as part of its ephemeris engine. Please make sure to include an acknowledgement in any resulting scientific work. See . https://ui.adsabs.harvard.edu/abs/2009M%26PS...44.1853G/abstract
+
+Input file format:
+
+The main item is the 6-dimensional real vector ELEMS, which describes the orbit initial conditions by using a set of coordinates specified in the string COO. The most used coordinates are COM (COMetary) q, e, I, Omega, argperi, t p and COT (COmetary True anomaly), with the last coordinate replaced by true an, where
+• q - perihelion in AU
+• a - semi-major axis in AU
+• e - eccentricity (a pure number)
+• I - inclination in degrees
+• Omega - longitude of node in degrees
+• argperi - argument of pericenter in degrees
+• t p - time of perihelion in MJD TDT in days. • true an - true anomaly in degrees.
+Other coordinates, such as KEPlerian, CARtesian, ATTtributable, EQUinoctal are allowed, but cometary type coordinates (either COM or COT) are used as default. The other data defining an orbit are
+• ID OID - the identification code (see below under Identification).
+• H - absolute magnitude in the V band13
+• G - light curve slope parameter (defaults to 0.15 if otherwise unavailable).
+• t 0-epochtimeinMJDTDTindays.
+• INDEX - a whole number indicating the order in the list of Solutions for the same identification (defaults to 1). i.e., there may be multiple orbit solutions for a list of detections.
+• N PAR - the number of fit orbital parameters. It may be 4 or 5 for constrained solutions, 6 for a nominal orbit, and 0 for preliminary orbits. Note that a Preliminary Orbit provides almost all the information contained in the ORBIT data type while a Least Squares Orbit has more information requiring the composite IDENTIFICATION data type.
+• MOID - Minimum Orbital Intersection Distance with respect to the Earth in AU. If not available, the value −1.0 is used to indicate it has not been computed14.
+
+COMPCOD a code designating the software system used to compute the orbit,e.g.,MOPS,OSS. Information useful to specify which part of the code has done the job may be appended, e.g., MOPS-LT, OSS3.
+
+The header line which begins with ’!!’ may be used to specify the meaning of the columns, including the six coordinates of the ELEMS vector, for the majority of the records in the file; however, some lines may use different coordinates, as specified in the COO entry on each record. The reason for allowing the use of different coordinates in the same output file is that there can be cases where a given coordinate system is undefined (e.g., KEP for e ≥ 1), has a mathematical singularity (e.g., KEP, COM, COT for e = 0 and for I = 0), is unsuitable to represent the result because of strong nonlinearity (e.g., KEP, COM, EQU for objects observed over very short arcs)
