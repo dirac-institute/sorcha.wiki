@@ -67,3 +67,9 @@ Other coordinates, such as KEPlerian, CARtesian, ATTtributable, EQUinoctal are a
 * COMPCOD a code designating the software system used to compute the orbit,e.g.,MOPS,OSS. Information useful to specify which part of the code has done the job may be appended, e.g., MOPS-LT, OSS3.
 
 The header line which begins with ’!!’ may be used to specify the meaning of the columns, including the six coordinates of the ELEMS vector, for the majority of the records in the file; however, some lines may use different coordinates, as specified in the COO entry on each record. The reason for allowing the use of different coordinates in the same output file is that there can be cases where a given coordinate system is undefined (e.g., KEP for e ≥ 1), has a mathematical singularity (e.g., KEP, COM, COT for e = 0 and for I = 0), is unsuitable to represent the result because of strong nonlinearity (e.g., KEP, COM, EQU for objects observed over very short arcs)
+
+Example:
+
+!!OID FORMAT q e i node argperi t_p H t_0 INDEX N_PAR MOID COMPCODE color
+S1000000a COM 3.01822 0.05208 22.56035 211.00286 335.42134 51575.94061 14.20 54800.00000 1 6 -1 Python S
+
