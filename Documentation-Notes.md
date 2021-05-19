@@ -46,7 +46,64 @@ Objects in Field is using SPICE kernels to calculate the ephemeris. Please make 
 
 Objects in Field using the OpenOrb as part of its ephemeris engine. Please make sure to include an acknowledgement in any resulting scientific work. See . https://ui.adsabs.harvard.edu/abs/2009M%26PS...44.1853G/abstract
 
-Input file format:
+ """Read orbits from a file, generating a pandas dataframe containing columns matching
+        dataCols, for the appropriate orbital parameter format (currently accepts COM or KEP formats).
+        
+        
+        
+        # No header; assume it's a typical DES file.
+                names = ('objId', 'FORMAT', 'q', 'e', 'i', 'node', 'argperi', 't_p',
+                         'H',  'epoch', 'INDEX', 'N_PAR', 'MOID', 'COMPCODE')
+                         
+                         # Drop some columns that are typically present in DES files but that we don't need.
+        if 'INDEX' in orbits:
+            del orbits['INDEX']
+        if 'N_PAR' in orbits:
+            del orbits['N_PAR']
+        if 'MOID' in orbits:
+            del orbits['MOID']
+        if 'COMPCODE' in orbits:
+            del orbits['COMPCODE']
+        if 'tmp' in orbits:
+            del orbits['tmp']
+            
+            
+            
+                # These are the alternative possibilities for various column headers
+        # (depending on file version, origin, etc.)
+        # that might need remapping from the on-file values to our standardized values.
+        altNames = {}
+        altNames['objId'] = ['objId', 'objid', '!!ObjID', '!!OID', '!!S3MID', 'OID', 'S3MID'
+                             'objid(int)', 'full_name', '#name']
+        altNames['q'] = ['q']
+        altNames['a'] = ['a']
+        altNames['e'] = ['e', 'ecc']
+        altNames['inc'] = ['inc', 'i', 'i(deg)', 'incl']
+        altNames['Omega'] = ['Omega', 'omega', 'node', 'om', 'node(deg)',
+                             'BigOmega', 'Omega/node', 'longNode']
+        altNames['argPeri'] = ['argPeri', 'argperi', 'omega/argperi', 'w', 'argperi(deg)', 'peri']
+        altNames['tPeri'] = ['tPeri', 't_p', 'timeperi', 't_peri', 'T_peri']
+        altNames['epoch'] = ['epoch', 't_0', 'Epoch', 'epoch_mjd']
+        altNames['H'] = ['H', 'magH', 'magHv', 'Hv', 'H_v']
+        altNames['g'] = ['g', 'phaseV', 'phase', 'gV', 'phase_g', 'G']
+        altNames['meanAnomaly'] = ['meanAnomaly', 'meanAnom', 'M', 'ma']
+        altNames['sed_filename'] = ['sed_filename', 'sed']
+        altNames['xdot'] = ['xdot', 'xDot']
+        altNames['ydot'] = ['ydot', 'yDot']
+        altNames['zdot'] = ['zdot', 'zDot']
+        
+        
+        
+        delim : str, optional
+            The delimiter for the input orbit file -- default = None will use delim_whitespace=True.
+           
+           readOrbits does take a delimiter but it’s not being used in the sso.py. It might be useful to add in a config variable that allows the user to input a csv file.  - see orbits.py and sso.py
+
+
+
+
+
+DES open orb format file format:
 
 The main item is the 6-dimensional real vector ELEMS, which describes the orbit initial conditions by using a set of coordinates specified in the string COO. The most used coordinates are COM (COMetary) q, e, I, Omega, argperi, t p and COT (COmetary True anomaly), with the last coordinate replaced by true an, where
 * q - perihelion in AU
