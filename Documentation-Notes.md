@@ -130,6 +130,9 @@ Example:
 !!OID FORMAT q e i node argperi t_p H t_0 INDEX N_PAR MOID COMPCODE color
 S1000000a COM 3.01822 0.05208 22.56035 211.00286 335.42134 51575.94061 14.20 54800.00000 1 6 -1 Python S
 
+Running a file with these columns worked and gave the same results:
+!!OID   FORMAT  q       e       i       node    argperi t_p     H       t_0
+
 ## Picking the right FOV to run for LSST simulated cadences or LSST observations with pointing/scheduler databases
 
 That depends on what you plan to do with the data afterwards. If you are planning on using the actual LSST FOV filter (which can be done at least on epyc with your SSSC account) it is best to take circle fov with enough space around the edges to allow for the corners + field distortions to fit in. If you don't want to do that, you can use the polygon model of the LSST FOV built into OIF and then filter out what's supposed to fall into the chip gaps statistically
@@ -154,4 +157,5 @@ Circle Camera file contents:
 
 Circle
 1.75
+
 
