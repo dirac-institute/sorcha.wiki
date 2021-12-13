@@ -158,4 +158,7 @@ Circle Camera file contents:
 Circle
 1.75
 
+For post processing - 
+
+Note this conversation on slack - if using the full footprint with raft layout you need to use a bigger fov than 1.75  https://ssscsprint.slack.com/archives/C015C0KR3LN/p1639074364009200
 
